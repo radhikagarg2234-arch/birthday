@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dada</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  color: white;
+  overflow: hidden;
+}
+
+/* Falling Poppers */
+.popper {
+  position: fixed;
+  top: -10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+.container {
+  padding: 20px;
+}
+
+img {
+  width: 90%;
+  max-width: 350px;
+  border-radius: 15px;
+  margin: 15px 0;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #ff4e8b;
+  cursor: pointer;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+#surprise, #letter {
+  display: none;
+  margin-top: 20px;
+  font-size: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+<h1>🎂 Happy Birthday, Dada 💖</h1>
+
+<p>
+You are the best surprise I ever got.<br><br>
+I wish me and you always be together.<br>
+I love you so much ❤️
+</p>
+
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+
+<button onclick="showSurprise()">Continue 🎁</button>
+
+<div id="surprise">
+🎉 Happiest Birthday Khokhar Shab 🎉
+</div>
+
+<button onclick="showLetter()">Open Love Letter 💌</button>
+
+<div id="letter">
+My dearest Dada,<br><br>
+You are my happiness, my peace, my forever.<br>
+May we always stay together. 💖<br><br>
+Forever yours ❤️
+</div>
+
+</div>
+
+<script>
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
+}
+
+function showLetter() {
+  document.getElementById("letter").style.display = "block";
+}
+
+/* Create Falling Poppers */
+setInterval(function(){
+  let popper = document.createElement("div");
+  popper.classList.add("popper");
+  popper.style.left = Math.random() * 100 + "vw";
+  popper.style.backgroundColor =
+    "hsl(" + Math.random() * 360 + ",100%,50%)";
+  popper.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(popper);
+  setTimeout(() => popper.remove(), 5000);
+}, 200);
+
+/* Floating Hearts */
+setInterval(function(){
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 800);
+</script>
+
+</body>
+</html>
